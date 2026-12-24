@@ -206,6 +206,18 @@ export function buildCafe(opts: ModuleOptions = {}): ModuleResult {
     uw.position.set(wx, 4.55, D / 2 + 0.02);
     g.add(uw);
   }
+  for (const sg of [-1, 1]) {
+    for (const wz of [-2.1, 2.0]) {
+      const sw = createRecessedWindow(0.95, 1.2, { trim: '#fdf8ec', lit: r() < 0.6 });
+      sw.position.set(sg * (W / 2 + 0.02), 1.85, wz);
+      sw.rotation.y = sg * Math.PI / 2;
+      g.add(sw);
+      const usw = createRecessedWindow(0.95, 1.15, { trim: '#fdf8ec', lit: r() < 0.55 });
+      usw.position.set(sg * (W / 2 + 0.02), 4.55, wz);
+      usw.rotation.y = sg * Math.PI / 2;
+      g.add(usw);
+    }
+  }
 
   // Outdoor stone patio + 2 lived-in café tables & chairs
   const patio = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.12, 2.6), plinthMat);
@@ -235,3 +247,4 @@ export function buildCafe(opts: ModuleOptions = {}): ModuleResult {
     colliders: [[-W / 2 - 0.2, -D / 2 - 0.2, W / 2 + 0.2, D / 2 + 0.2, H + roofH]],
   };
 }
+

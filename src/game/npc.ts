@@ -208,6 +208,7 @@ export class NpcSystem implements TownSystem {
           live.lineIdx++;
           this.ctx.sound.page();
           this.ctx.ui.say(spec.name, line, 5);
+          this.ctx.notifyTalk?.(spec.id);
         },
       });
 

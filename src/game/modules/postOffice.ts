@@ -198,6 +198,18 @@ export function buildPostOffice(opts: ModuleOptions = {}): ModuleResult {
     uw.position.set(wx, 4.55, D / 2 + 0.02);
     g.add(uw);
   }
+  for (const sg of [-1, 1]) {
+    for (const wz of [-2.0, 2.0]) {
+      const sw = createRecessedWindow(0.95, 1.2, { trim: '#f4ecdc', lit: r() < 0.6 });
+      sw.position.set(sg * (W / 2 + 0.02), 1.85, wz);
+      sw.rotation.y = sg * Math.PI / 2;
+      g.add(sw);
+      const usw = createRecessedWindow(0.95, 1.15, { trim: '#f4ecdc', lit: r() < 0.5 });
+      usw.position.set(sg * (W / 2 + 0.02), 4.55, wz);
+      usw.rotation.y = sg * Math.PI / 2;
+      g.add(usw);
+    }
+  }
 
   // Story prop #1: Red pillar mailbox beside steps
   const boxMat = new THREE.MeshLambertMaterial({ color: '#b53c32' });
@@ -251,3 +263,4 @@ export function buildPostOffice(opts: ModuleOptions = {}): ModuleResult {
     colliders: [[-W / 2 - 0.2, -D / 2 - 0.2, W / 2 + 0.2, D / 2 + 0.2, H + roofH]],
   };
 }
+

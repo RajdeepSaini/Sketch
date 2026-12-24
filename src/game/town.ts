@@ -53,6 +53,8 @@ export interface TownContext {
   timeOfDay(): number;
   setTimeOfDay(t: number, instant?: boolean): void;
   addInteractable(i: Interactable): () => void;
+  notifyTalk?(npcId: string): void;
+  onTalk?(fn: (npcId: string) => void): () => void;
 }
 
 /* ── time of day: 0 morning → 0.4 afternoon → 0.7 golden hour → 0.86 dusk → 1 night ── */
@@ -169,7 +171,7 @@ export class TownScene {
     this.sun.shadow.mapSize.set(2048, 2048);
     const sc = this.sun.shadow.camera;
     sc.left = -36; sc.right = 36; sc.top = 36; sc.bottom = -36; sc.near = 1; sc.far = 150;
-    this.sun.shadow.bias = -0.0006; this.sun.shadow.normalBias = 0.05;
+    this.sun.shadow.bias = -0.00035; this.sun.shadow.normalBias = 0.08;
     for (let i = 0; i < 5; i++) {
       const l = new THREE.PointLight('#ffc878', 0, 15, 2);
       this.lampLights.push(l); this.lampSlots.push(-1); this.scene.add(l);
@@ -195,14 +197,23 @@ export class TownScene {
     this.pos.y = walkH(this.pos.x, this.pos.z);
 
     /* later stages plug in here */
+    const talkListeners = new Set<(npcId: string) => void>();
     const ctx: TownContext = {
       scene: this.scene, colliders: this.colliders, build: this.b, ui: this.ui, sound: this.sound,
       player: { pos: this.pos, human: this.tobi }, collected: this.collected,
       timeOfDay: () => this.tod,
       setTimeOfDay: (t, instant) => this.setTimeOfDay(t, instant),
       addInteractable: (i) => this.addInteractable(i),
+      notifyTalk: (id) => { for (const fn of talkListeners) fn(id); },
+      onTalk: (fn) => { talkListeners.add(fn); return () => { talkListeners.delete(fn); }; },
     };
-    this.systems.push(new DialogueSystem(ctx), new NpcSystem(ctx), new AnimalSystem(ctx), new QuestSystem(ctx), new ShopSystem(ctx));
+    this.systems.push(
+      new DialogueSystem(ctx),
+      new NpcSystem(ctx),
+      new AnimalSystem(ctx),
+      new QuestSystem(ctx, { onEnterFacility: (items) => this.onEnterFacility(items) }),
+      new ShopSystem(ctx),
+    );
 
     /* one inert interaction so the E prompt path can be tested in Stage 1 */
     this.addInteractable({
@@ -219,6 +230,18 @@ export class TownScene {
       say: (who, line, dur) => this.ui.say(who, line, dur),
       pageSound: () => this.sound.page(),
     });
+    // Optional URL param ?warp=x,z,yaw for quick QA inspection of districts
+    try {
+      const w = new URLSearchParams(window.location.search).get('warp');
+      if (w) {
+        const [wx, wz, wy] = w.split(',').map(Number);
+        if (Number.isFinite(wx) && Number.isFinite(wz)) {
+          this.pos.set(wx, walkH(wx, wz), wz);
+          if (Number.isFinite(wy)) { this.yaw = wy; this.facing = wy + Math.PI; }
+          this.intro = null;
+        }
+      }
+    } catch { /* ignore */ }
     this.applyTime();
   }
 

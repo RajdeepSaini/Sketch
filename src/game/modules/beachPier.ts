@@ -110,16 +110,16 @@ export function buildBeachPier(opts: ModuleOptions = {}): ModuleResult {
   }
 
   // Seawall retaining edge & wide gentle stone steps down from promenade (+X)
-  const seawall = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.2, 56), stoneMat);
-  seawall.position.set(8.2, 0.05, 0);
+  const seawall = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.35, 56), stoneMat);
+  seawall.position.set(8.2, -0.18, 0);
   seawall.castShadow = true;
   seawall.receiveShadow = true;
   g.add(seawall);
   g.add(createInkEdges(seawall, 32, '#2b241e', 0.5));
 
   for (let i = 0; i < 4; i++) {
-    const step = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.24, 5.6), stoneMat);
-    step.position.set(7.35 - i * 0.58, 0.62 - i * 0.22, 2.5);
+    const step = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.22, 5.6), stoneMat);
+    step.position.set(7.35 - i * 0.58, 0.36 - i * 0.16, 2.5);
     step.receiveShadow = true;
     g.add(step);
   }
@@ -200,6 +200,15 @@ export function buildBeachPier(opts: ModuleOptions = {}): ModuleResult {
   const counter = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.12, 3.4), woodMat);
   counter.position.set(-1.82, 1.15, 0);
   kiosk.add(counter);
+  // Small town-side service window & wood trim so rear view from promenade looks lively
+  const kWin = new THREE.Mesh(
+    new THREE.BoxGeometry(0.12, 0.95, 2.2),
+    new THREE.MeshLambertMaterial({ color: '#7ea2b0' }),
+  );
+  kWin.position.set(1.58, 1.55, 0);
+  const kSill = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.1, 2.45), woodMat);
+  kSill.position.set(1.66, 1.04, 0);
+  kiosk.add(kWin, kSill);
   g.add(kiosk);
 
   // Hangout Beach Umbrellas + Woven Mats (clustered naturally)

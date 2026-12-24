@@ -3,6 +3,7 @@
  * trotting along High Street, 6 coastal gulls circling over the beach & pier,
  * and subtle dark river fish gliding beneath the stone bridge. */
 import * as THREE from 'three';
+import { Drawing } from './sketch';
 import { walkH, WATER_Y, riverX } from './townBuild';
 import type { TownContext, TownSystem } from './town';
 
@@ -139,7 +140,16 @@ export class AnimalSystem implements TownSystem {
       this.fish.push({ m, zBase, phase: i * 1.4, sp: 0.55 + (i % 2) * 0.2 });
     }
 
-    this.ctx.scene.add(this.root);
+    const draw = new Drawing('town:animals');
+    this.root.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      if (!(obj.material instanceof THREE.MeshLambertMaterial)) return;
+      obj.material = draw.mat('#' + obj.material.color.getHexString(), { side: obj.material.side, wash: 0.92 });
+    });
+    draw.setAmount(1);
+    draw.radius.value = 1e6;
+    draw.root.add(this.root);
+    this.ctx.scene.add(draw.root);
   }
 
   update(dt: number): void {
@@ -179,6 +189,7 @@ export class AnimalSystem implements TownSystem {
   dispose(): void {
     for (const u of this.unsubs) u();
     this.unsubs = [];
-    this.ctx.scene.remove(this.root);
+    const container = this.root.parent ?? this.root;
+    this.ctx.scene.remove(container);
   }
 }

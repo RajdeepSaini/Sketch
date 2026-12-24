@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { Drawing, G, type Pen, type LineMode } from './sketch';
 import { B, textTex, type Collider } from './build';
+import { cliffWalkH } from './modules/cliffRoad';
 
 export const CHUNK = 40;
 export const WORLD = { x0: -120, x1: 120, z0: -100, z1: 100 };
@@ -109,10 +110,16 @@ export function riverX(z: number): number { return 52 + 7 * Math.sin(z * 0.045) 
 
 export function groundH(x: number, z: number): number {
   const carve = 1 - smooth(3.2, 7.5, Math.abs(x - riverX(z)));
+  // Western coastal cove carve (Blueprint v2): flattens hills west of x = -92 into beach & sea
+  // Note: smooth(a, b, x) rises from a to b, so we invert it for -X west coast:
+  const beachCarve = 1 - smooth(-102, -92, x);
+  const sandDip = 1 - smooth(-99, -95.5, x);
+  const seaDrop = 1 - smooth(-120, -108, x);
   const ex = Math.max(0, Math.abs(x) - 92), ez = Math.max(0, Math.abs(z) - 76);
   const edge = Math.min(1, Math.hypot(ex, ez) / 26);
   const hills = edge * edge * (2.4 + 1.6 * Math.sin(x * 0.07 + 1) * Math.cos(z * 0.06) + 0.8 * Math.sin(x * 0.19 + z * 0.13));
-  return hills * (1 - carve) - carve * 1.55;
+  const baseH = hills * (1 - carve) * (1 - beachCarve) - carve * 1.55 - sandDip * 0.48 - seaDrop * 1.05;
+  return baseH;
 }
 
 function inBridgeCut(x: number, z: number): boolean {
@@ -143,6 +150,14 @@ export function deckY(b: Bridge, x: number): number { const t = (x - b.cx) / b.h
 
 /** Height the player (or anything walking) stands at. */
 export function walkH(x: number, z: number): number {
+  const ch = cliffWalkH(x, z);
+  if (ch !== null) return ch;
+  // Wooden pier deck extending west over the coastal bay (world x: -124.5 .. -103.5, z: 7.8 .. 12.2)
+  // Ramp connects sand at x=-99.5 (y=0.0) up to deck at x=-103.5 (y=0.7).
+  if (x >= -124.5 && x <= -103.5 && z >= 7.8 && z <= 12.2) return 0.7;
+  if (x > -103.5 && x <= -99.5 && z >= 7.8 && z <= 12.2) return ((-99.5 - x) / 4.0) * 0.7;
+  // Wide golden sandy hangout beach (exposed cleanly above sandDip carve)
+  if (x >= -111.5 && x <= -96.5 && z >= -24 && z <= 32) return -0.125;
   const b = bridgeAt(x, z);
   if (b) return deckY(b, x);
   const s = surfaceAt(x, z);
@@ -151,6 +166,9 @@ export function walkH(x: number, z: number): number {
 
 /** True where the river (or the edge of the page) stops a walker. */
 export function blockedAt(x: number, z: number): boolean {
+  if (cliffWalkH(x, z) !== null) return false;
+  if (x >= -124.5 && x <= -99.5 && z >= 7.8 && z <= 12.2) return false;
+  if (x >= -111.5 && x <= -96.5 && z >= -24 && z <= 32) return false;
   if (x < WORLD.x0 + 1.5 || x > WORLD.x1 - 1.5 || z < WORLD.z0 + 1.5 || z > WORLD.z1 - 1.5) return true;
   if (bridgeAt(x, z)) return false;
   return groundH(x, z) < -0.4;
@@ -174,7 +192,10 @@ export function lampList(): { x: number; z: number }[] {
 const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, cam: boolean, tag: string): Collider =>
   ({ min: new THREE.Vector3(x0, y0, z0), max: new THREE.Vector3(x1, y1, z1), on: true, cam, move: true, tag });
 
-const HERO_REPLACED = new Set(['bakery', 'cafe', 'postoffice']);
+const HERO_REPLACED = new Set([
+  'bakery', 'cafe', 'postoffice', 'library', 'cornershop', 'greengrocer',
+  'houseA', 'houseB', 'houseC', 'houseD',
+]);
 
 /** All static town colliders, registered up front so collision never waits for a chunk to be drawn. */
 export function registerTownColliders(out: Collider[]): void {

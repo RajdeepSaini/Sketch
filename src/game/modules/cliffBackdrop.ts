@@ -32,25 +32,30 @@ export function buildCliffBackdrop(seed = 909): THREE.Group {
     const z = -88 + t * 176;
     const curve = Math.sin(t * Math.PI);
     const x = 104 + (1 - curve) * 12 + (r() - 0.5) * 3.0;
-    const h = 11.5 + r() * 4.5;
+    // Keep cliff crag tops flush BELOW PLATEAU_Y (12.2) across the playable plateau zone
+    // so Tobi, Site 9 Gate, and Cliff Shrine never clip inside a taller rock cap!
+    const onPlateau = z >= -64 && z <= 18;
+    const h = onPlateau ? 11.45 : 12.2 + r() * 3.5;
     const w = 16 + r() * 6;
     const d = 20;
 
-    // Stepped rock crag
+    // Stepped rock crag (stop below plateau cap so grass/pavement never gets buried)
     const crag = new THREE.Mesh(new THREE.BoxGeometry(w, h + 2.5, d), rockMat);
     crag.position.set(x, (h - 2.5) / 2, z);
-    crag.rotation.y = (r() - 0.5) * 0.28;
+    crag.rotation.y = onPlateau ? 0 : (r() - 0.5) * 0.28;
     crag.castShadow = true;
     crag.receiveShadow = true;
     g.add(crag);
     g.add(createInkEdges(crag, 32, '#24201c', 0.52));
 
-    // Grassy plateau cap on top of cliff
-    const cap = new THREE.Mesh(new THREE.BoxGeometry(w + 1.2, 0.7, d + 1.2), topMat);
-    cap.position.set(x + 0.8, h + 0.2, z);
-    cap.rotation.y = crag.rotation.y;
-    cap.receiveShadow = true;
-    g.add(cap);
+    // Grassy plateau cap only outside the flat walkable plateau slab (avoids z-fighting/burial)
+    if (!onPlateau) {
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(w + 1.2, 0.7, d + 1.2), topMat);
+      cap.position.set(x + 0.8, h + 0.2, z);
+      cap.rotation.y = crag.rotation.y;
+      cap.receiveShadow = true;
+      g.add(cap);
+    }
 
     // Retaining wall strip & moss + runoff streak on town-facing (-X) base
     if (i > 1 && i < segments - 1) {
@@ -68,11 +73,15 @@ export function buildCliffBackdrop(seed = 909): THREE.Group {
       g.add(st);
     }
 
-    // Pine forest cluster crowning the cliff rim
+    // Pine forest cluster crowning the cliff rim (keep clearings for Site 9 Gate, Shrine & Road Out!)
     const trees = 4 + Math.floor(r() * 3);
     for (let k = 0; k < trees; k++) {
       const tx = x - w * 0.15 + r() * w * 0.95;
       const tz = z + (r() - 0.5) * (d * 0.85);
+      // Clearings: Site 9 Gate/branch apron, Cliff Shrine overlook, and climbing Road Out
+      if (tx < 113 && tz > -47 && tz < -22) continue;
+      if (tx < 110 && tz > 1 && tz < 15) continue;
+      if (tz > -64 && tz < -51) continue;
       const th = 5.2 + r() * 4.2;
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, th * 0.45, 5), trunkMat);
       trunk.position.set(tx, h + 0.4 + th * 0.2, tz);

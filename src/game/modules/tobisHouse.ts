@@ -246,3 +246,4 @@ export function buildTobisHouse(opts: ModuleOptions = {}): ModuleResult {
     colliders: [[-W / 2 - 0.2, -D / 2 - 0.2, W / 2 + 0.2, D / 2 + 0.2, H + roofH]],
   };
 }
+

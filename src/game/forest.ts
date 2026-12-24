@@ -32,6 +32,15 @@ export function scatterTrees(): Tree[] {
     for (const b of BRIDGES) if (Math.abs(x - b.cx) < b.half + 2 && Math.abs(z - b.cz) < b.cutZ + 2) return false;
     for (const b of BUILDINGS) { const f = footprint(b, 3.2); if (x > f.x0 && x < f.x1 && z > f.z0 && z < f.z1) return false; }
     for (const h of HEDGES) if (x > h.x0 - 1.6 && x < h.x1 + 1.6 && z > h.z0 - 1.6 && z < h.z1 + 1.6) return false;
+    // Keep hero Park center, Tobi's House yard, Cliff Road, eastern plateau (Site 9/Shrine), and Beach clear
+    if (x > 60 && x < 78 && z > -39 && z < -19) return false;
+    if (x > 61 && x < 86 && z > 15 && z < 32) return false;
+    if (x > -69 && x < -55 && z > 6 && z < 19) return false;
+    if (x > -19 && x < -5 && z > 22 && z < 35) return false;
+    if (x > 85 && x < 98 && z > -50 && z < -37) return false;
+    if (x > 62 && x < 120 && z > -65 && z < -52) return false;
+    if (x > 92) return false; // eastern cliff plateau & Site 9 owned by cliffBackdrop pines
+    if (x < -90) return false; // wide open sandy beach & bay!
     for (const o of out) if ((o.x - x) * (o.x - x) + (o.z - z) * (o.z - z) < minD * minD) return false;
     return true;
   };

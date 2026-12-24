@@ -131,3 +131,4 @@ export function buildStreetLife(cfg: StreetLifeConfig): {
 
   return { group: g, colliders };
 }
+
