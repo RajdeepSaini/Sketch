@@ -22,6 +22,7 @@ import { buildSite9Compound } from './site9Compound';
 import { buildCliffShrine } from './cliffShrine';
 import { buildCliffBackdrop } from './cliffBackdrop';
 import { buildDistantBackdrop } from './distantBackdrop';
+import { buildTownDetails } from './townDetails';
 import { buildCliffRoad, PLATEAU_Y } from './cliffRoad';
 import { buildStreetLife } from './streetLife';
 import type { ModuleResult } from './weathering';
@@ -205,9 +206,10 @@ export function mountBlueprintV2Modules(ctx: MountContext): THREE.Group {
   // Western Hangout Beach & Wooden Pier + ocean water plane (Blueprint v2)
   place('hero:beachPier', buildBeachPier({ seed: 303 }), -104, 0, 4, 0);
 
-  // Curved Eastern Cliff Wall, Distant Coastal Headlands, Bus Stop & Walkable Ramp -> Plateau
+  // Curved Eastern Cliff Wall, Distant Coastal Headlands, Bus Stop, Micro-Details & Walkable Ramp -> Plateau
   root.add(buildCliffBackdrop(909));
   root.add(buildDistantBackdrop(1200));
+  root.add(buildTownDetails(1400));
   root.add(buildCliffRoad(850));
 
   // Elevated Cliffside Landmarks (Site 9 Gate + Wing C Research Compound + Cliff Shrine Overlook)

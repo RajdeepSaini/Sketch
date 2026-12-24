@@ -117,9 +117,9 @@ export function buildCliffRoad(seed = 850): THREE.Group {
   roadOut.receiveShadow = true;
   g.add(roadOut);
 
-  // Gravel branch path linking road down to Site 9 Gate front apron (x=103, z=-32)
+  // Gravel branch path linking road down to Site 9 Gate front apron (flush just under apron to prevent z-fighting)
   const branch = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.14, 28), roadMat);
-  branch.position.set(101.5, PLATEAU_Y + 0.04, -44);
+  branch.position.set(101.5, PLATEAU_Y - 0.03, -44);
   branch.receiveShadow = true;
   g.add(branch);
 

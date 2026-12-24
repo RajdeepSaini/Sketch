@@ -162,9 +162,7 @@ export class TunerSystem implements TownSystem {
       this.warpFade = station.warpPulse;
       this.ctx.sound.osc(station.freq * 6, 0.7, 0.03, 'triangle', 0, station.freq * 4);
       this.ctx.ui.say(station.who, station.line, 6.2);
-      if (!this.ctx.collected.includes(`echo ${station.freq}`)) {
-        this.ctx.collected.push(`echo ${station.freq}`);
-      }
+      // Note: heard radio echoes stay in memory (not physical inventory) so "empty-handed" works cleanly!
     }
   }
 
