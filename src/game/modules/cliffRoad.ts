@@ -129,6 +129,28 @@ export function buildCliffRoad(seed = 850): THREE.Group {
   sw.rotation.y = Math.PI / 2;
   g.add(sw);
 
+  // Wooden coastal signpost at the bottom of the ramp + warm beacon lantern at the crest
+  const postMat = new THREE.MeshLambertMaterial({ color: '#5c4634' });
+  const signPost = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 2.35, 6), postMat);
+  signPost.position.set(RAMP_X0 - 1.2, 1.15, RAMP_Z1 + 0.55);
+  const plank = new THREE.Mesh(
+    new THREE.BoxGeometry(1.5, 0.34, 0.08),
+    new THREE.MeshLambertMaterial({ color: '#efe5ce' }),
+  );
+  plank.position.set(RAMP_X0 - 1.2, 2.05, RAMP_Z1 + 0.55);
+  plank.rotation.y = 0.25;
+  plank.rotation.z = -0.04;
+  g.add(signPost, plank);
+
+  const crestPost = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 3.2, 6), railMat);
+  crestPost.position.set(RAMP_X1 - 0.5, PLATEAU_Y + 1.6, RAMP_Z1 - 0.25);
+  const crestGlow = new THREE.Mesh(
+    new THREE.BoxGeometry(0.32, 0.42, 0.32),
+    new THREE.MeshLambertMaterial({ color: '#ffd98a', emissive: '#e6a03b', emissiveIntensity: 0.78 }),
+  );
+  crestGlow.position.set(RAMP_X1 - 0.5, PLATEAU_Y + 3.25, RAMP_Z1 - 0.25);
+  g.add(crestPost, crestGlow);
+
   return g;
 }
 
