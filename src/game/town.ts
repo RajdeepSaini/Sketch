@@ -24,6 +24,7 @@ import { AnimalSystem } from './animals';
 import { DialogueSystem } from './dialogue';
 import { QuestSystem } from './quests';
 import { ShopSystem } from './shop';
+import { mountBlueprintV2Modules } from './modules';
 
 /** Set to Math.PI if the real Human rig faces -Z (the stand-in faces +Z). */
 const TOBI_FACING = 0;
@@ -207,6 +208,16 @@ export class TownScene {
     this.addInteractable({
       pos: new THREE.Vector3(WELL.x, 1, WELL.z), radius: 3.0, label: 'look into the well',
       act: () => { this.sound.page(); this.ui.say('Tobi', 'Cold air. A long way down, a small round piece of sky.', 4); },
+    });
+
+    /* Blueprint v2 hero landmarks, western hangout beach/pier, cliff wall, Site 9 gate & street life */
+    mountBlueprintV2Modules({
+      scene: this.scene,
+      colliders: this.colliders,
+      walkH: (x, z) => walkH(x, z),
+      addInteractable: (i) => this.addInteractable(i),
+      say: (who, line, dur) => this.ui.say(who, line, dur),
+      pageSound: () => this.sound.page(),
     });
     this.applyTime();
   }

@@ -174,10 +174,13 @@ export function lampList(): { x: number; z: number }[] {
 const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, cam: boolean, tag: string): Collider =>
   ({ min: new THREE.Vector3(x0, y0, z0), max: new THREE.Vector3(x1, y1, z1), on: true, cam, move: true, tag });
 
+const HERO_REPLACED = new Set(['bakery', 'cafe', 'postoffice']);
+
 /** All static town colliders, registered up front so collision never waits for a chunk to be drawn. */
 export function registerTownColliders(out: Collider[]): void {
   const m = new THREE.Matrix4(), v = new THREE.Vector3();
   for (const s of BUILDINGS) {
+    if (HERO_REPLACED.has(s.id)) continue;
     const f = footprint(s);
     out.push(box(f.x0, -1, f.z0, f.x1, s.floors * 2.85 + 0.35 + s.roofH, f.z1, true, s.id));
     /* door steps / portico, in the building's own frame */
@@ -625,6 +628,7 @@ export function buildWell(b: B, d: Drawing): void {
 /* ───────────────────────────── buildings ───────────────────────────── */
 
 export function buildBuilding(L: Layers, s: BuildingSpec, d: Drawing, rng: () => number): void {
+  if (HERO_REPLACED.has(s.id)) return;
   const { base, detail, glow } = L, all = [base, detail, glow];
   const H = s.floors * 2.85 + 0.35, hw = s.w / 2, hd = s.d / 2, y0 = 0.4;
   const root = new THREE.Matrix4().makeRotationY((s.face * Math.PI) / 2).setPosition(s.x, 0, s.z);
