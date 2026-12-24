@@ -17,8 +17,10 @@ import { buildBeachPier } from './beachPier';
 import { buildPark } from './park';
 import { buildResidentialHouse } from './residential';
 import { buildSite9Gate } from './site9Gate';
+import { buildSite9Compound } from './site9Compound';
 import { buildCliffShrine } from './cliffShrine';
 import { buildCliffBackdrop } from './cliffBackdrop';
+import { buildDistantBackdrop } from './distantBackdrop';
 import { buildCliffRoad, PLATEAU_Y } from './cliffRoad';
 import { buildStreetLife } from './streetLife';
 import type { ModuleResult } from './weathering';
@@ -157,12 +159,14 @@ export function mountBlueprintV2Modules(ctx: MountContext): THREE.Group {
   // Western Hangout Beach & Wooden Pier + ocean water plane (Blueprint v2)
   place('hero:beachPier', buildBeachPier({ seed: 303 }), -104, 0, 4, 0);
 
-  // Curved Eastern Cliff Wall, Forest Rim & Walkable Climbing Road -> Plateau
+  // Curved Eastern Cliff Wall, Distant Coastal Headlands, Bus Stop & Walkable Ramp -> Plateau
   root.add(buildCliffBackdrop(909));
+  root.add(buildDistantBackdrop(1200));
   root.add(buildCliffRoad(850));
 
-  // Elevated Cliffside Landmarks (Site 9 Gate + Cliff Shrine Overlook on PLATEAU_Y)
+  // Elevated Cliffside Landmarks (Site 9 Gate + Wing C Research Compound + Cliff Shrine Overlook)
   place('hero:site9Gate', buildSite9Gate({ seed: 404 }), 109, PLATEAU_Y, -32, -Math.PI / 2);
+  place('hero:site9Compound', buildSite9Compound({ seed: 990 }), 121, PLATEAU_Y, -32, -Math.PI / 2);
   place('hero:cliffShrine', buildCliffShrine({ seed: 707 }), 103, PLATEAU_Y, 8, 0);
 
   // Causal Street Life: Utility poles w/ sagging power lines, benches, 12.4 Hz vending machine
@@ -219,6 +223,16 @@ export function mountBlueprintV2Modules(ctx: MountContext): THREE.Group {
     act: () => {
       ctx.pageSound();
       ctx.say('Tobi', 'Salt wind, calm waves. Look back east and the cliff wall swallows half the sky.', 4.8);
+    },
+  });
+
+  ctx.addInteractable({
+    pos: new THREE.Vector3(16, 0.8, 4.9),
+    radius: 3.2,
+    label: 'check the bus timetable',
+    act: () => {
+      ctx.pageSound();
+      ctx.say('Tobi', 'Last bus out of Wren’s Hollow leaves at 18:40. Paper’s yellowed at every corner.', 4.5);
     },
   });
 

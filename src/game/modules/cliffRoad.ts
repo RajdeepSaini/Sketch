@@ -105,9 +105,9 @@ export function buildCliffRoad(seed = 850): THREE.Group {
   topRail.rotation.z = angle;
   g.add(topRail);
 
-  // Upper forest plateau surface connecting ramp -> Site 9 Gate -> Cliff Shrine -> Road Out
-  const plateau = new THREE.Mesh(new THREE.BoxGeometry(26, 1.4, 80), plateauMat);
-  plateau.position.set(107, PLATEAU_Y - 0.7, -24);
+  // Upper forest plateau surface connecting ramp -> Site 9 Gate -> Wing C Compound -> Shrine -> Road Out
+  const plateau = new THREE.Mesh(new THREE.BoxGeometry(44, 1.4, 80), plateauMat);
+  plateau.position.set(116, PLATEAU_Y - 0.7, -24);
   plateau.receiveShadow = true;
   g.add(plateau);
 

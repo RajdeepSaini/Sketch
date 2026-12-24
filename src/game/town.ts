@@ -24,6 +24,7 @@ import { AnimalSystem } from './animals';
 import { DialogueSystem } from './dialogue';
 import { QuestSystem } from './quests';
 import { ShopSystem } from './shop';
+import { TunerSystem } from './tuner';
 import { mountBlueprintV2Modules } from './modules';
 
 /** Set to Math.PI if the real Human rig faces -Z (the stand-in faces +Z). */
@@ -213,6 +214,7 @@ export class TownScene {
       new AnimalSystem(ctx),
       new QuestSystem(ctx, { onEnterFacility: (items) => this.onEnterFacility(items) }),
       new ShopSystem(ctx),
+      new TunerSystem(ctx),
     );
 
     /* one inert interaction so the E prompt path can be tested in Stage 1 */
@@ -432,7 +434,7 @@ export class TownScene {
     const label = `${name} ${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
     if (label !== this.label && !this.intro) {
       this.label = label;
-      this.ui.setHint(`WASD move &middot; Shift hurry &middot; click + mouse look &middot; V view &middot; E interact<br>T time of day (debug) &middot; [ ] scrub &middot; <i>${label}</i>`);
+      this.ui.setHint(`WASD move &middot; Shift hurry &middot; V view &middot; E interact &middot; J notebook &middot; F tuner &middot; G drop<br>T time of day (debug) &middot; [ ] scrub &middot; <i>${label}</i>`);
     }
   }
 

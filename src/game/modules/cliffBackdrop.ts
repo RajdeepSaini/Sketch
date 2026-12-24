@@ -78,8 +78,8 @@ export function buildCliffBackdrop(seed = 909): THREE.Group {
     for (let k = 0; k < trees; k++) {
       const tx = x - w * 0.15 + r() * w * 0.95;
       const tz = z + (r() - 0.5) * (d * 0.85);
-      // Clearings: Site 9 Gate/branch apron, Cliff Shrine overlook, and climbing Road Out
-      if (tx < 113 && tz > -47 && tz < -22) continue;
+      // Clearings: Site 9 Gate/branch apron, Wing C Compound, Cliff Shrine overlook, and climbing Road Out
+      if (tx < 130 && tz > -47 && tz < -20) continue;
       if (tx < 110 && tz > 1 && tz < 15) continue;
       if (tz > -64 && tz < -51) continue;
       const th = 5.2 + r() * 4.2;
