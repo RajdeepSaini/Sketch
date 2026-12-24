@@ -25,6 +25,7 @@ import { DialogueSystem } from './dialogue';
 import { QuestSystem } from './quests';
 import { ShopSystem } from './shop';
 import { TunerSystem } from './tuner';
+import { AmbientAudioSystem } from './ambientAudio';
 import { mountBlueprintV2Modules } from './modules';
 
 /** Set to Math.PI if the real Human rig faces -Z (the stand-in faces +Z). */
@@ -215,6 +216,7 @@ export class TownScene {
       new QuestSystem(ctx, { onEnterFacility: (items) => this.onEnterFacility(items) }),
       new ShopSystem(ctx),
       new TunerSystem(ctx),
+      new AmbientAudioSystem(ctx),
     );
 
     /* one inert interaction so the E prompt path can be tested in Stage 1 */

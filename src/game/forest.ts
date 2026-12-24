@@ -41,6 +41,13 @@ export function scatterTrees(): Tree[] {
     if (x > 62 && x < 120 && z > -65 && z < -52) return false;
     if (x > 92) return false; // eastern cliff plateau & Site 9 owned by cliffBackdrop pines
     if (x < -90) return false; // wide open sandy beach & bay!
+    // Clearances for dense neighborhood expansion lots (apartments + 10 infill houses)
+    const denseLots: Array<[number, number, number, number]> = [
+      [10, 27, 7, 5.5], [28, 27, 6, 7], [-60, -34, 6.5, 5.5], [-44, -46, 6, 5.5],
+      [-60, -47, 6, 5.5], [22, -48, 6, 5.5], [2, -70, 6.5, 5.5], [-86, -24, 6, 6],
+      [-86, -38, 6, 6], [-86, 26, 6, 6], [-6, 51, 6.5, 5.5], [10, 51, 6.5, 5.5],
+    ];
+    for (const [lx, lz, hw, hd] of denseLots) if (Math.abs(x - lx) < hw && Math.abs(z - lz) < hd) return false;
     for (const o of out) if ((o.x - x) * (o.x - x) + (o.z - z) * (o.z - z) < minD * minD) return false;
     return true;
   };

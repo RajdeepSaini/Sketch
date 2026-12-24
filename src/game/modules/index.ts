@@ -16,6 +16,7 @@ import { buildTobisHouse } from './tobisHouse';
 import { buildBeachPier } from './beachPier';
 import { buildPark } from './park';
 import { buildResidentialHouse } from './residential';
+import { buildApartmentBlock } from './apartments';
 import { buildSite9Gate } from './site9Gate';
 import { buildSite9Compound } from './site9Compound';
 import { buildCliffShrine } from './cliffShrine';
@@ -155,6 +156,51 @@ export function mountBlueprintV2Modules(ctx: MountContext): THREE.Group {
     seed: 9107, w: 8.8, d: 7.8, floors: 2, roof: 'gableFront', roofH: 2.55,
     wallHex: '#b8b2a6', roofHex: '#4f5557', doorHex: '#3f3b38', shutterHex: '#484a48',
   }), 91, 0, -44, -Math.PI / 2);
+
+  // Blueprint v2 Dense Coastal Town Expansion (2 three-story apartment blocks + 10 varied neighborhood houses)
+  place('density:apt1', buildApartmentBlock({ seed: 9201, wallHex: '#dad2bf', balconyHex: '#4e5b63' }), 10, 0, 27, 0);
+  place('density:apt2', buildApartmentBlock({ seed: 9202, wallHex: '#cfcac1', balconyHex: '#5c534d' }), 28, 0, 27, -Math.PI / 2);
+
+  place('density:westApt', buildResidentialHouse({
+    seed: 9203, w: 9.4, d: 8.0, floors: 2, roof: 'gable', roofH: 2.45,
+    wallHex: '#e6dcc8', roofHex: '#8d6452', doorHex: '#526f7e', shutterHex: '#5c7c88', balcony: true,
+  }), -60, 0, -34, 0);
+  place('density:north1', buildResidentialHouse({
+    seed: 9204, w: 9.0, d: 8.0, floors: 2, roof: 'hip', roofH: 2.35,
+    wallHex: '#eee2cb', roofHex: '#736f66', doorHex: '#80574a', shutterHex: '#6c8a66', flowers: true,
+  }), -44, 0, -46, 0);
+  place('density:north2', buildResidentialHouse({
+    seed: 9205, w: 8.8, d: 7.8, floors: 1, roof: 'gableFront', roofH: 2.5,
+    wallHex: '#dce5df', roofHex: '#5e7378', doorHex: '#a35648', shutterHex: '#5e7378', porch: true, flowers: true,
+  }), -60, 0, -47, 0);
+  place('density:northRow1', buildResidentialHouse({
+    seed: 9206, w: 8.6, d: 7.6, floors: 2, roof: 'gable', roofH: 2.4,
+    wallHex: '#ecd9c4', roofHex: '#a3644e', doorHex: '#4f7359', shutterHex: '#4f7359', timber: true,
+  }), 22, 0, -48, 0);
+  place('density:northRow2', buildResidentialHouse({
+    seed: 9207, w: 9.6, d: 8.2, floors: 2, roof: 'hip', roofH: 2.3,
+    wallHex: '#e2d7c8', roofHex: '#725c54', doorHex: '#526d82', shutterHex: '#526d82', balcony: true,
+  }), 2, 0, -70, 0);
+  place('density:westBay1', buildResidentialHouse({
+    seed: 9208, w: 8.8, d: 7.8, floors: 2, roof: 'gableFront', roofH: 2.55,
+    wallHex: '#f1e7d2', roofHex: '#5d7c85', doorHex: '#b3664c', shutterHex: '#5d7c85', flowers: true, porch: true,
+  }), -86, 0, -24, -Math.PI / 2);
+  place('density:westBay2', buildResidentialHouse({
+    seed: 9209, w: 8.5, d: 7.5, floors: 1, roof: 'gable', roofH: 2.45,
+    wallHex: '#e8e0cf', roofHex: '#9e6a50', doorHex: '#567a63', shutterHex: '#567a63', flowers: true,
+  }), -86, 0, -38, -Math.PI / 2);
+  place('density:southBay', buildResidentialHouse({
+    seed: 9210, w: 9.0, d: 8.0, floors: 2, roof: 'hip', roofH: 2.35,
+    wallHex: '#dce2df', roofHex: '#687373', doorHex: '#a35d4d', shutterHex: '#687373', balcony: true,
+  }), -86, 0, 26, -Math.PI / 2);
+  place('density:southHeron1', buildResidentialHouse({
+    seed: 9211, w: 9.4, d: 8.0, floors: 2, roof: 'gable', roofH: 2.5,
+    wallHex: '#efe2cb', roofHex: '#9e5d4a', doorHex: '#4f6e80', shutterHex: '#6c8a6e', flowers: true, porch: true,
+  }), -6, 0, 51, Math.PI);
+  place('density:southHeron2', buildResidentialHouse({
+    seed: 9212, w: 9.2, d: 7.8, floors: 1, roof: 'gableFront', roofH: 2.45,
+    wallHex: '#e4d5c6', roofHex: '#736562', doorHex: '#5a785f', shutterHex: '#5a785f', flowers: true,
+  }), 10, 0, 51, Math.PI);
 
   // Western Hangout Beach & Wooden Pier + ocean water plane (Blueprint v2)
   place('hero:beachPier', buildBeachPier({ seed: 303 }), -104, 0, 4, 0);
